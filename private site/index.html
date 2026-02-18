@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Private Wall</title>
+  <style>
+    body {
+      font-family: Arial;
+      background: #111;
+      color: white;
+      text-align: center;
+      padding: 40px;
+    }
+    input, button {
+      padding: 10px;
+      margin: 5px;
+      border-radius: 5px;
+      border: none;
+    }
+    button {
+      background: #00ff99;
+      cursor: pointer;
+    }
+    .message {
+      background: #222;
+      padding: 10px;
+      margin: 10px auto;
+      width: 60%;
+      border-radius: 10px;
+    }
+  </style>
+</head>
+<body>
+
+<div id="login">
+  <h2>Enter Password</h2>
+  <input type="password" id="password">
+  <button onclick="checkPassword()">Login</button>
+</div>
+
+<div id="main" style="display:none;">
+  <h2>Private Wall</h2>
+  <div id="messages"></div>
+  <input id="username" placeholder="Your Name">
+  <input id="text" placeholder="Write something...">
+  <button onclick="postMessage()">Post</button>
+</div>
+
+<script>
+  const correctPassword = "1234";
+
+  function checkPassword() {
+    const input = document.getElementById("password").value;
+    if (input === correctPassword) {
+      document.getElementById("login").style.display = "none";
+      document.getElementById("main").style.display = "block";
+      loadMessages();
+    } else {
+      alert("Wrong Password");
+    }
+  }
+
+  function postMessage() {
+    const user = document.getElementById("username").value;
+    const text = document.getElementById("text").value;
+
+    if (!user || !text) return;
+
+    const messages = JSON.parse(localStorage.getItem("messages") || "[]");
+
+    messages.push({ user, text });
+
+    localStorage.setItem("messages", JSON.stringify(messages));
+
+    document.getElementById("username").value = "";
+    document.getElementById("text").value = "";
+
+    loadMessages();
+  }
+
+  function loadMessages() {
+    const messages = JSON.parse(localStorage.getItem("messages") || "[]");
+    const container = document.getElementById("messages");
+    container.innerHTML = "";
+
+    messages.forEach(msg => {
+      container.innerHTML += `<div class="message"><b>${msg.user}</b>: ${msg.text}</div>`;
+    });
+  }
+</script>
+
+</body>
+</html>
